@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F4E8D1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Rare Earth Elements: botanical skincare and fragrance rituals. Design preview." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2" />
+    <title>Rare Earth Elements | Rooted in Vedic Wisdom. Born of the Earth.</title>
+
+    <!-- "The Awakening of a Ritual": the opening sequence. Inline so it can paint before the app loads. -->
+    <style>
+      html { background: #f4e8d1; }
+
+      #awakening {
+        --size: min(64vw, 38vh, 16rem);
+        --size: min(64vw, 38svh, 16rem);
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #f4e8d1;
+      }
+      /* The seed sits at the exact centre of the screen; the words hang below it. */
+      #awakening .r-art {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--size);
+        height: var(--size);
+        transform: translate(-50%, -50%);
+      }
+      #awakening svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #b79555; }
+      #awakening .r-words {
+        position: absolute;
+        top: calc(50% + var(--size) * 0.39 + 1.5rem);
+        left: 0;
+        right: 0;
+        padding: 0 1rem;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      #awakening p { margin: 0; }
+      #awakening .r-name {
+        font: 500 clamp(1rem, 4.8vw, 1.75rem) / 1.3 'Cormorant Garamond', Georgia, serif;
+        letter-spacing: 0.28em;
+        text-indent: 0.28em;
+        color: #3b1b14;
+      }
+      #awakening .r-line {
+        margin-top: 0.75rem;
+        font: 500 clamp(0.5625rem, 0.78vw, 0.6875rem) / 2 'Manrope Variable', system-ui, sans-serif;
+        letter-spacing: 0.26em;
+        color: #6d4c40;
+      }
+      #awakening .r-name span, #awakening .r-line span { display: inline-block; }
+
+      #awakening .leaf, #awakening .root { stroke-width: 1.15; }
+
+      /* ---- the awakening ---- */
+      #awakening .seed { fill: #b79555; stroke: none; transform-origin: 100px 100px; animation: r-seed 0.6s ease both; }
+      #awakening .ink { stroke-dasharray: 1; stroke-dashoffset: 1; animation: r-draw 1.2s cubic-bezier(0.55, 0.1, 0.3, 1) both; }
+      /* The bead leads the orbit as it draws (same timing), then keeps circling slowly. */
+      #awakening .drift { transform-origin: 100px 100px; animation: r-turn 18s linear 1.6s infinite; }
+      #awakening .pen { transform-origin: 100px 100px; animation: r-turn 1.4s cubic-bezier(0.55, 0.1, 0.3, 1) 0.2s both; }
+      #awakening .bead { fill: #b79555; stroke: none; animation: r-fade 0.3s ease 0.2s both; }
+      #awakening .orbit { animation-duration: 1.4s; animation-delay: 0.2s; }
+      #awakening .leaf { transform-origin: 100px 100px; animation: r-unfold-left 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.55s both; }
+      #awakening .leaf.right { animation-name: r-unfold-right; animation-delay: 0.68s; }
+      #awakening .leaf .ink { animation-delay: 0.6s; }
+      #awakening .leaf.right .ink { animation-delay: 0.73s; }
+      #awakening .leaf .vein { animation-delay: 1s; animation-duration: 0.9s; }
+      #awakening .root { animation-delay: 0.45s; }
+      #awakening .sun { animation: r-fade 0.8s ease 1.2s both; }
+      #awakening .sun .ink { animation-delay: 1.2s; animation-duration: 0.8s; }
+      #awakening .rays { transform-origin: 100px 55px; animation: r-turn 36s linear infinite; }
+      #awakening .r-name span { animation: r-word 0.8s ease both; animation-delay: calc(1.1s + var(--i) * 0.13s); }
+      #awakening .r-line span { animation: r-word 0.8s ease both; animation-delay: calc(1.6s + var(--i) * 0.16s); }
+
+      @keyframes r-seed { from { opacity: 0; transform: scale(0.2); } }
+      @keyframes r-fade { from { opacity: 0; } }
+      @keyframes r-draw { to { stroke-dashoffset: 0; } }
+      @keyframes r-turn { to { transform: rotate(360deg); } }
+      @keyframes r-unfold-left { from { transform: rotate(34deg) scale(0.35); } }
+      @keyframes r-unfold-right { from { transform: rotate(-34deg) scale(0.35); } }
+      @keyframes r-word { from { opacity: 0; transform: translateY(0.45em); } }
+
+      /* Later loads in the same visit: nothing at all unless the wait is real, then the finished mark. */
+      #awakening.is-return { animation: r-fade 0.5s ease 0.45s both; }
+      #awakening.is-return :is(.seed, .ink, .pen, .bead, .leaf, .sun, .r-name span, .r-line span) { animation: none; }
+      #awakening.is-return .ink { stroke-dashoffset: 0; }
+      #awakening.is-return .drift { animation-delay: 0s; }
+
+      /* The illustration leaves first, then the ivory dissolves into the page. */
+      #awakening.is-leaving { background-color: rgb(244 232 209 / 0); pointer-events: none; transition: background-color 0.9s ease 0.2s; }
+      #awakening.is-leaving :is(.r-art, .r-words) { opacity: 0; transition: opacity 0.55s ease; }
+
+      @media (prefers-reduced-motion: reduce) {
+        #awakening :is(.seed, .drift, .pen, .bead, .ink, .leaf, .sun, .rays, .r-name span, .r-line span) { animation: none; }
+        #awakening .leaf.right { animation: none; }
+        #awakening .ink { stroke-dashoffset: 0; }
+      }
+    </style>
+    <noscript><style>#awakening { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div id="awakening" aria-hidden="true">
+      <div class="r-art">
+        <svg viewBox="0 0 200 200" stroke-width="0.8" stroke-linejoin="round">
+          <path class="ink orbit" pathLength="1" d="M100 22a78 78 0 1 1 0 156a78 78 0 1 1 0-156" />
+          <g class="drift"><g class="pen"><circle class="bead" cx="100" cy="22" r="2.4" /></g></g>
+
+          <path class="ink root" pathLength="1" d="M100 100c-3 11 3 22 0 38" />
+
+          <g class="leaf left">
+            <path class="ink" pathLength="1" d="M100 100C87 73 65 65 43 76C55 98 79 110 100 100" />
+            <path class="ink vein" pathLength="1" d="M100 100C84 87 67 81 52 79M80 88l-11-10M75 86l-10 7" />
+          </g>
+          <g class="leaf right">
+            <path class="ink" pathLength="1" d="M100 100C113 73 135 65 157 76C145 98 121 110 100 100" />
+            <path class="ink vein" pathLength="1" d="M100 100C116 87 133 81 148 79M120 88l11-10M125 86l10 7" />
+          </g>
+
+          <g class="sun">
+            <circle class="ink" pathLength="1" cx="100" cy="55" r="5.5" />
+            <path class="rays" d="M100 46v-5M104.5 47.2l1.6-2.8M107.8 50.5l4.3-2.5M109 55h3.2M107.8 59.5l4.3 2.5M104.5 62.8l1.6 2.8M100 64v5M95.5 62.8l-1.6 2.8M92.2 59.5l-4.3 2.5M91 55h-3.2M92.2 50.5l-4.3-2.5M95.5 47.2l-1.6-2.8" />
+          </g>
+
+          <circle class="seed" cx="100" cy="100" r="2.4" />
+        </svg>
+      </div>
+      <div class="r-words">
+        <p class="r-name"><span style="--i: 0">Rare</span> <span style="--i: 1">Earth</span> <span style="--i: 2">Elements</span></p>
+        <p class="r-line"><span style="--i: 0">Rooted in Vedic Wisdom.</span> <span style="--i: 1">Born of the Earth.</span></p>
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <script>
+      (function () {
+        var el = document.getElementById('awakening');
+        var root = document.documentElement;
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('ritual-seen') === '1'; } catch (e) {}
+
+        var start = performance.now();
+        var delay = seen ? 450 : 0; // matches the .is-return animation delay
+        var minimum = seen ? 700 : reduced ? 1100 : 2500; // once visible, never just a flash
+        var ready = false, skipped = false, gone = false, timer;
+        var skips = ['click', 'keydown', 'wheel', 'touchmove'];
+
+        el.className = seen ? 'is-return' : 'is-first';
+        root.setAttribute('data-ritual', ''); // holds the page's entrance animations
+
+        function lift() {
+          if (gone) return;
+          gone = true;
+          clearTimeout(timer);
+          clearTimeout(safety);
+          skips.forEach(function (type) { removeEventListener(type, skip); });
+          root.removeAttribute('data-ritual');
+          dispatchEvent(new Event('ritual:lift'));
+          if (performance.now() - start < delay) return el.remove();
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.remove(); }, 1200);
+        }
+        function schedule() {
+          if (!ready || gone) return;
+          var shown = performance.now() - start - delay;
+          if (shown < 0 || skipped) return lift();
+          clearTimeout(timer);
+          timer = setTimeout(lift, Math.max(0, minimum - shown));
+        }
+        function skip() { skipped = true; schedule(); }
+
+        skips.forEach(function (type) { addEventListener(type, skip, { passive: true }); });
+        var safety = setTimeout(lift, 8000); // never trap a visitor if something fails to load
+
+        window.ritual = {
+          first: !seen,
+          ready: function () {
+            ready = true;
+            try { sessionStorage.setItem('ritual-seen', '1'); } catch (e) {}
+            schedule();
+          },
+        };
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

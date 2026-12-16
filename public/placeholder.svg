@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="500" fill="#EBDBBB"/>
+  <g fill="none" stroke="#B79555" stroke-width="1.5" stroke-linejoin="round" transform="translate(100 190)">
+    <path d="M100 12c-18 24-20 56 0 84 20-28 18-60 0-84ZM100 96C74 90 56 66 60 32c22 8 36 28 40 52M100 96c26-6 44-30 40-64-22 8-36 28-40 52M100 96C68 102 38 86 28 54c22-2 42 8 54 22M100 96c32 6 62-10 72-42-22-2-42 8-54 22M36 112h128"/>
+  </g>
+</svg>
